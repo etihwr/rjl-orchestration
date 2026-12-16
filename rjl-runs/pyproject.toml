@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rjl-runs"
+authors = [{ name = "RJL Solutions LLC" }]
+version = "0.1.0"
+description = "Client and CLI for governed runs on the RJL Context Engine run API v1"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.9"
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+aws = ["botocore>=1.31"]
+databricks = ["databricks-sql-connector>=3"]
+test = ["pytest>=7"]
+
+[project.scripts]
+rjl-runs = "rjl_runs.cli:main_exit"
+rjl-runs-databricks = "rjl_runs.databricks:main"
+rjl-runs-databricks-programs = "rjl_runs.databricks:run_programs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rjl_runs = ["problems.json"]

@@ -1,0 +1,279 @@
+{
+  "schema": "rjl.run-problems.v1",
+  "version": "1",
+  "type_base": "https://rjlsol.com/problems/run/",
+  "exit_codes": {
+    "succeeded": 0,
+    "governance": 10,
+    "approval": 11,
+    "data_check": 20,
+    "retryable": 30,
+    "usage": 40
+  },
+  "codes": {
+    "design_not_approved": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The product's physical design is not approved",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.DesignNotApproved"
+    },
+    "design_changed": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The design named is not the approved design version",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.DesignChanged"
+    },
+    "programs_changed": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The load programs differ from the approved programs",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.ProgramsChanged"
+    },
+    "plan_stale": {
+      "status": 409,
+      "kind": "governance",
+      "title": "Something the plan covered changed since the plan was made",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.PlanStale"
+    },
+    "target_drift": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The target no longer holds the approved design",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.TargetDrift"
+    },
+    "run_grant_missing": {
+      "status": 403,
+      "kind": "governance",
+      "title": "No approved run grant covers this identity, product and run type",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.RunGrantMissing"
+    },
+    "run_grant_expired": {
+      "status": 403,
+      "kind": "governance",
+      "title": "The run grant has expired",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.RunGrantExpired"
+    },
+    "run_grant_revoked": {
+      "status": 403,
+      "kind": "governance",
+      "title": "The run grant was revoked",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.RunGrantRevoked"
+    },
+    "run_grant_daily_limit": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The run grant's runs for today are used up",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.RunGrantDailyLimit"
+    },
+    "outside_run_window": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The run grant does not allow a run at this time",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.OutsideRunWindow"
+    },
+    "destructive_change_not_approved": {
+      "status": 409,
+      "kind": "governance",
+      "title": "A destructive change needs its own approval",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.DestructiveChangeNotApproved"
+    },
+    "kill_switch": {
+      "status": 403,
+      "kind": "governance",
+      "title": "A kill switch stops this identity or product",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.KillSwitch"
+    },
+    "runs_off": {
+      "status": 404,
+      "kind": "governance",
+      "title": "Runs are off for this installation",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.RunsOff"
+    },
+    "identity_not_allowed": {
+      "status": 403,
+      "kind": "governance",
+      "title": "This identity may not use the run API",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.IdentityNotAllowed"
+    },
+    "attestation_mismatch": {
+      "status": 409,
+      "kind": "governance",
+      "title": "The attestation does not match the run ticket",
+      "retryable": false,
+      "exit_code": 10,
+      "step_functions_error": "RJL.AttestationMismatch"
+    },
+    "approval_required": {
+      "status": 409,
+      "kind": "approval",
+      "title": "A person must approve before this run can start",
+      "retryable": false,
+      "exit_code": 11,
+      "step_functions_error": "RJL.ApprovalRequired"
+    },
+    "reconciliation_failed": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "The engine's reconciliation against the target failed",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "quality_blocked": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "A blocking quality threshold was not met",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "policy_equivalence_failed": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "A role sees something in the target that policy does not allow",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "cost_cap_reached": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "The run reached its cost cap",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "cdc_gap": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "The change stream has a gap; a full reload needs approval",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "attestation_missing": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "The external runner did not attest before the deadline",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "run_failed": {
+      "status": 409,
+      "kind": "data_check",
+      "title": "The run failed in the target",
+      "retryable": false,
+      "exit_code": 20,
+      "step_functions_error": "RJL.DataCheckFailed"
+    },
+    "run_in_progress": {
+      "status": 409,
+      "kind": "retryable",
+      "title": "A run of this product and run type is already active",
+      "retryable": true,
+      "exit_code": 30,
+      "step_functions_error": "RJL.Retryable"
+    },
+    "rate_limited": {
+      "status": 429,
+      "kind": "retryable",
+      "title": "Too many requests for this identity, product, target or installation",
+      "retryable": true,
+      "exit_code": 30,
+      "step_functions_error": "RJL.Retryable"
+    },
+    "target_unavailable": {
+      "status": 503,
+      "kind": "retryable",
+      "title": "The target could not be reached",
+      "retryable": true,
+      "exit_code": 30,
+      "step_functions_error": "RJL.Retryable"
+    },
+    "audit_unavailable": {
+      "status": 503,
+      "kind": "retryable",
+      "title": "The audit trail is unavailable, so nothing was done",
+      "retryable": true,
+      "exit_code": 30,
+      "step_functions_error": "RJL.Retryable"
+    },
+    "invalid_request": {
+      "status": 400,
+      "kind": "usage",
+      "title": "The request is not valid",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.InvalidRequest"
+    },
+    "unauthenticated": {
+      "status": 401,
+      "kind": "usage",
+      "title": "The request has no valid workload identity",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.Unauthenticated"
+    },
+    "scope_missing": {
+      "status": 403,
+      "kind": "usage",
+      "title": "The identity does not hold the scope this route needs",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.ScopeMissing"
+    },
+    "not_found": {
+      "status": 404,
+      "kind": "usage",
+      "title": "No such run, plan or product for this identity",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.NotFound"
+    },
+    "idempotency_key_reused": {
+      "status": 422,
+      "kind": "usage",
+      "title": "This idempotency key was used with a different request",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.IdempotencyKeyReused"
+    },
+    "not_cancellable": {
+      "status": 409,
+      "kind": "usage",
+      "title": "The run has already ended",
+      "retryable": false,
+      "exit_code": 40,
+      "step_functions_error": "RJL.NotCancellable"
+    }
+  }
+}

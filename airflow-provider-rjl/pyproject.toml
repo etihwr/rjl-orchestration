@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-provider-rjl"
+authors = [{ name = "RJL Solutions LLC" }]
+version = "0.1.0"
+description = "Apache Airflow provider for governed runs on the RJL Context Engine"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.9"
+dependencies = ["apache-airflow>=2.10,<4", "rjl-runs>=0.1,<1"]
+classifiers = ["Framework :: Apache Airflow", "Framework :: Apache Airflow :: Provider"]
+
+[project.optional-dependencies]
+aws = ["rjl-runs[aws]"]
+openlineage = ["apache-airflow-providers-openlineage>=1.14"]
+
+[project.entry-points.apache_airflow_provider]
+provider_info = "rjl.airflow:get_provider_info"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rjl.airflow*"]

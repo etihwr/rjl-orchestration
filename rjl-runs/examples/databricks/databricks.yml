@@ -1,0 +1,93 @@
+# Example Databricks Asset Bundle: governed runs of the claims product from Databricks Workflows.
+# Not yet deployed to a workspace (unverified). Replace the engine address and the design sha256, build the wheel
+# (pip wheel ../.. -w dist) and `databricks bundle deploy -t dev`.
+#
+# Sign-in: on AWS, the job compute's instance profile (RJL_AUTH=iam; its role is declared as an orchestrator in the
+# engine's deploy config, and a run grant for it is approved by two people in the engine). Elsewhere, client
+# credentials with the secret read from a secret scope (RJL_AUTH=client-credentials, RJL_CLIENT_SECRET_FILE).
+# No token or key is written in this file.
+bundle:
+  name: rjl-claims-runs
+
+variables:
+  engine_url:
+    default: https://engine.example.com
+  design_sha256:
+    default: replace-with-the-approved-design-sha256
+  environment:
+    default: prod
+  instance_profile_arn:
+    default: arn:aws:iam::111122223333:instance-profile/rjl-orchestrator
+  warehouse_id:
+    default: replace-with-a-sql-warehouse-id
+
+artifacts:
+  rjl_runs:
+    type: whl
+    path: ../..
+    build: python -m pip wheel . -w dist --no-deps
+
+resources:
+  jobs:
+    # Form 1: the engine executes the approved programs; the task starts the run and waits.
+    claims_nightly_engine:
+      name: claims nightly (engine executes)
+      job_clusters:
+        - job_cluster_key: small
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: m5d.large
+            num_workers: 0
+            spark_conf: {"spark.databricks.cluster.profile": "singleNode", "spark.master": "local[*]"}
+            custom_tags: {"ResourceClass": "SingleNode"}
+            aws_attributes: {instance_profile_arn: "${var.instance_profile_arn}"}
+            spark_env_vars:
+              RJL_ENGINE_URL: "${var.engine_url}"
+              RJL_AUTH: iam
+      tasks:
+        - task_key: load
+          job_cluster_key: small
+          max_retries: 2  # exit codes 10, 11, 20 and 40 are not worth retrying; see the README
+          libraries: [{whl: ../../dist/*.whl}]
+          python_wheel_task:
+            package_name: rjl_runs
+            entry_point: rjl-runs-databricks
+            parameters: ["run", "--product", "claims", "--environment", "${var.environment}",
+                         "--design-sha256", "${var.design_sha256}", "--target", "claims-databricks",
+                         "--key", "{{job.id}}:{{job.run_id}}:{{task.name}}",
+                         "--parent", "databricks;{{job.name}};{{job.run_id}}"]
+
+    # Form 2: the job runs the approved programs on its SQL warehouse and attests; the engine reconciles.
+    claims_nightly_client_runner:
+      name: claims nightly (client runner with attestation)
+      job_clusters:
+        - job_cluster_key: small
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: m5d.large
+            num_workers: 0
+            spark_conf: {"spark.databricks.cluster.profile": "singleNode", "spark.master": "local[*]"}
+            custom_tags: {"ResourceClass": "SingleNode"}
+            aws_attributes: {instance_profile_arn: "${var.instance_profile_arn}"}
+            spark_env_vars:
+              RJL_ENGINE_URL: "${var.engine_url}"
+              RJL_AUTH: iam
+              DATABRICKS_HOST: "{{secrets/rjl/host}}"
+              DATABRICKS_HTTP_PATH: "/sql/1.0/warehouses/${var.warehouse_id}"
+              DATABRICKS_TOKEN: "{{secrets/rjl/warehouse-token}}"
+      tasks:
+        - task_key: programs
+          job_cluster_key: small
+          max_retries: 0
+          libraries: [{whl: ../../dist/*.whl}, {pypi: {package: "databricks-sql-connector>=3"}}]
+          python_wheel_task:
+            package_name: rjl_runs
+            entry_point: rjl-runs-databricks-programs
+            parameters: ["--product", "claims", "--environment", "${var.environment}",
+                         "--design-sha256", "${var.design_sha256}", "--target", "claims-databricks",
+                         "--key", "{{job.id}}:{{job.run_id}}:{{task.name}}"]
+
+targets:
+  dev:
+    mode: development
+    default: true
