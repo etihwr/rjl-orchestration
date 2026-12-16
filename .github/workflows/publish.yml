@@ -1,0 +1,67 @@
+# Publishes one package to PyPI when its release tag is pushed:
+#   rjl-runs-v0.1.0              -> rjl-runs 0.1.0
+#   airflow-provider-rjl-v0.1.0  -> airflow-provider-rjl 0.1.0
+# PyPI trusts this workflow (trusted publishing); no token is stored anywhere.
+# The "pypi" environment requires the owner's approval before anything is uploaded.
+name: publish
+
+on:
+  push:
+    tags:
+      - "rjl-runs-v*"
+      - "airflow-provider-rjl-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.pick.outputs.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pick
+        name: Match the tag to a package and its version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          case "$tag" in
+            rjl-runs-v*) pkg=rjl-runs ;;
+            airflow-provider-rjl-v*) pkg=airflow-provider-rjl ;;
+            *) echo "unknown tag $tag"; exit 1 ;;
+          esac
+          want="${tag#${pkg}-v}"
+          have=$(python -c "import tomllib;print(tomllib.load(open('$pkg/pyproject.toml','rb'))['project']['version'])")
+          if [ "$want" != "$have" ]; then echo "tag says $want but $pkg/pyproject.toml says $have"; exit 1; fi
+          echo "package=$pkg" >> "$GITHUB_OUTPUT"
+      - name: Test rjl-runs
+        if: steps.pick.outputs.package == 'rjl-runs'
+        run: |
+          pip install pytest ./rjl-runs
+          python -m pytest rjl-runs/tests
+      - name: Build
+        run: |
+          pip install build
+          python -m build ${{ steps.pick.outputs.package }} --outdir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/${{ needs.build.outputs.package }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
