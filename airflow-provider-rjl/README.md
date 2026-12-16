@@ -7,6 +7,12 @@ Status: tested in a local Airflow 2.10.5 and 3.1.3 against the engine's own run 
 end, deferral, retries, refusals, OpenLineage facets with the OpenLineage provider 2.7.3). Not yet run on MWAA,
 Astronomer or Composer, or against a deployed engine (unverified).
 
+## Install
+
+    pip install airflow-provider-rjl==0.1.0a1
+
+This also installs `rjl-runs` 0.1.0a1.
+
 ## What it adds
 
 | Class | Does |

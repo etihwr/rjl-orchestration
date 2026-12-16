@@ -13,10 +13,10 @@ engine (unverified).
 
 ## Install
 
-Not yet published. From a checkout:
+On PyPI as a pre-release:
 
-    pip install ./rjl-runs            # no dependencies
-    pip install "./rjl-runs[aws]"     # adds botocore for IAM sign-in
+    pip install --pre rjl-runs              # no dependencies
+    pip install --pre "rjl-runs[aws]"       # adds botocore for IAM sign-in
 
 Python 3.9 or newer. Built to work with run API v1; a later major version of the API will be a new major version of
 this package.
