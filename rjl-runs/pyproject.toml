@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rjl-runs"
 authors = [{ name = "RJL Solutions LLC" }]
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Client and CLI for governed runs on the RJL Context Engine run API v1"
 readme = "README.md"
 license = "Apache-2.0"

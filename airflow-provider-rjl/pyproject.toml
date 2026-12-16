@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "airflow-provider-rjl"
 authors = [{ name = "RJL Solutions LLC" }]
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Apache Airflow provider for governed runs on the RJL Context Engine"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.9"
-dependencies = ["apache-airflow>=2.10,<4", "rjl-runs>=0.1,<1"]
+dependencies = ["apache-airflow>=2.10,<4", "rjl-runs>=0.1.0a1,<1"]
 classifiers = ["Framework :: Apache Airflow", "Framework :: Apache Airflow :: Provider"]
 
 [project.optional-dependencies]

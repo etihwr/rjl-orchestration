@@ -5,7 +5,7 @@
 The engine decides whether a run may start (approved design, an approved run grant, windows, limits and kill
 switches) and reconciles every run itself; this client only asks, waits and reports. Built to work with run API v1.
 """
-__version__ = "0.1.0"
+__version__ = "0.1.0a1"
 API_VERSION = "v1"
 
 from .auth import ClientCredentialsAuth, IamAuth, NoAuth, OidcAuth  # noqa: E402

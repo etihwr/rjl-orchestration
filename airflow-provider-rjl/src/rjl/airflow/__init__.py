@@ -5,7 +5,7 @@
 Built to work with Apache Airflow 2.10 and 3.1 (and so Amazon MWAA, Astronomer and Google Cloud Composer on those
 lines). Nothing here can approve anything: the run API has no such route.
 """
-__version__ = "0.1.0"
+__version__ = "0.1.0a1"
 
 
 def get_provider_info():
