@@ -51,8 +51,10 @@ run against a recorded contract:
   matches each request on method, path and request body, and maps each idempotency key the test sends to one
   recorded key, so a repeated key gets the recorded repeat answer and a reused key with a different body gets the
   recorded refusal. A request with no recorded answer fails the test.
-- Run IDs, grant IDs, audit IDs, hashes and SQL text in the recording are fixed example values. It holds no tokens,
-  signatures or account details.
+- Run IDs, grant IDs, audit IDs, hashes, SQL text, and table and column names in the recording are fixed example
+  values (`example_source.TABLE_A`, `COLUMN_01` and so on). It holds no tokens, signatures or account details.
+- The lineage answers for the Airflow scenario's runs are marked `derived`: they repeat the recorded lineage answer
+  with each run's ID, because the Airflow OpenLineage provider asks for lineage when a task completes.
 
 Two contract tests run only against the engine and are skipped with the replay: the refusal of expired or delegated
 tokens, because the replay cannot check a token signature, and the dbt build, because it needs the engine's dbt
@@ -60,7 +62,7 @@ package builder. Where the engine's test server is importable (the maintainers' 
 instead of the replay.
 
 The maintainers refresh the recording when the run API changes: they run these same tests against the engine's
-test server with every exchange captured, replace IDs, hashes and SQL text with example values, and commit the new
+test server with every exchange captured, replace IDs, hashes, SQL text and table and column names with example values, and commit the new
 `run-api-v1.json` after checking it by hand for anything that is not an example value.
 
 ## Contributing

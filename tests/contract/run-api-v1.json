@@ -857,19 +857,19 @@
       "estimate": {
        "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
        "sources": {
-        "claims_core.CLM_MSTR": {
+        "example_source.TABLE_A": {
          "rows": 12,
          "bytes": 639
         },
-        "claims_core.CLM_PMT": {
+        "example_source.TABLE_B": {
          "rows": 5,
          "bytes": 243
         },
-        "policy_admin.PARTY": {
+        "example_source.TABLE_C": {
          "rows": 10,
          "bytes": 442
         },
-        "policy_admin.POLICY": {
+        "example_source.TABLE_D": {
          "rows": 3,
          "bytes": 137
         }
@@ -986,19 +986,19 @@
       "estimate": {
        "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
        "sources": {
-        "claims_core.CLM_MSTR": {
+        "example_source.TABLE_A": {
          "rows": 12,
          "bytes": 639
         },
-        "claims_core.CLM_PMT": {
+        "example_source.TABLE_B": {
          "rows": 5,
          "bytes": 243
         },
-        "policy_admin.PARTY": {
+        "example_source.TABLE_C": {
          "rows": 10,
          "bytes": 442
         },
-        "policy_admin.POLICY": {
+        "example_source.TABLE_D": {
          "rows": 3,
          "bytes": 137
         }
@@ -1304,6 +1304,2526 @@
       "read_audit_id": "00000000-0000-4000-8000-000000000027"
      }
     }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000002/lineage",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run_id": "RUN-0000000000000002",
+      "events": [
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        ],
+        "eventType": "START",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000002"
+          }
+         }
+        }
+       },
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": [
+             {
+              "assertion": "reconciliation",
+              "success": true
+             }
+            ]
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         }
+        ],
+        "eventType": "COMPLETE",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000002",
+           "state": "succeeded",
+           "code": null
+          }
+         }
+        }
+       }
+      ],
+      "read_audit_id": "00000000-0000-4000-8000-000000000049"
+     }
+    },
+    "derived": "The lineage answer of the rjl-runs scenario with this run's ID: the recording was made without the Airflow OpenLineage provider, which asks for lineage when a task completes."
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000003/lineage",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run_id": "RUN-0000000000000003",
+      "events": [
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        ],
+        "eventType": "START",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000003"
+          }
+         }
+        }
+       },
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": [
+             {
+              "assertion": "reconciliation",
+              "success": true
+             }
+            ]
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         }
+        ],
+        "eventType": "COMPLETE",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000003",
+           "state": "succeeded",
+           "code": null
+          }
+         }
+        }
+       }
+      ],
+      "read_audit_id": "00000000-0000-4000-8000-000000000049"
+     }
+    },
+    "derived": "The lineage answer of the rjl-runs scenario with this run's ID: the recording was made without the Airflow OpenLineage provider, which asks for lineage when a task completes."
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000004/lineage",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run_id": "RUN-0000000000000004",
+      "events": [
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        ],
+        "eventType": "START",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000004"
+          }
+         }
+        }
+       },
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_A"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_B"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_C"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "example_source.TABLE_D"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": [
+             {
+              "assertion": "reconciliation",
+              "success": true
+             }
+            ]
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         }
+        ],
+        "eventType": "COMPLETE",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000004",
+           "state": "succeeded",
+           "code": null
+          }
+         }
+        }
+       }
+      ],
+      "read_audit_id": "00000000-0000-4000-8000-000000000049"
+     }
+    },
+    "derived": "The lineage answer of the rjl-runs scenario with this run's ID: the recording was made without the Airflow OpenLineage provider, which asks for lineage when a task completes."
    }
   ],
   "rjl-runs/test_a_revoked_grant_refuses_and_a_failed_reconciliation_is_a_data_check": [
@@ -1971,19 +4491,19 @@
       "estimate": {
        "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
        "sources": {
-        "claims_core.CLM_MSTR": {
+        "example_source.TABLE_A": {
          "rows": 12,
          "bytes": 639
         },
-        "claims_core.CLM_PMT": {
+        "example_source.TABLE_B": {
          "rows": 5,
          "bytes": 243
         },
-        "policy_admin.PARTY": {
+        "example_source.TABLE_C": {
          "rows": 10,
          "bytes": 442
         },
-        "policy_admin.POLICY": {
+        "example_source.TABLE_D": {
          "rows": 3,
          "bytes": 137
         }
@@ -2262,19 +4782,19 @@
         "inputs": [
          {
           "namespace": "rjl://claims/sources",
-          "name": "claims_core.CLM_MSTR"
+          "name": "example_source.TABLE_A"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "claims_core.CLM_PMT"
+          "name": "example_source.TABLE_B"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "policy_admin.PARTY"
+          "name": "example_source.TABLE_C"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "policy_admin.POLICY"
+          "name": "example_source.TABLE_D"
          }
         ],
         "outputs": [
@@ -2290,8 +4810,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "PartyRef",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2305,8 +4825,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "PartyKind",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2320,8 +4840,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "Name",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2335,8 +4855,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "DOB",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2362,8 +4882,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "PolicyNumber",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2377,8 +4897,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "PlanType",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2392,8 +4912,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "EffDate",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2407,8 +4927,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "OwnerPartyRef",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2434,8 +4954,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "CLM_NO",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2449,8 +4969,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "POL_NUM",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2464,8 +4984,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "CLMT_PTY_ID",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2479,8 +4999,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "INSD_PTY_ID",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2494,8 +5014,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "NTC_DT",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2509,8 +5029,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "STAT_CD",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2524,8 +5044,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "OS_RSV_AMT",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2551,8 +5071,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_ID",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2566,8 +5086,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "CLM_NO",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2581,8 +5101,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PAYEE_PTY",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2596,8 +5116,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_AMT",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2611,8 +5131,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_DT",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2657,19 +5177,19 @@
         "inputs": [
          {
           "namespace": "rjl://claims/sources",
-          "name": "claims_core.CLM_MSTR"
+          "name": "example_source.TABLE_A"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "claims_core.CLM_PMT"
+          "name": "example_source.TABLE_B"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "policy_admin.PARTY"
+          "name": "example_source.TABLE_C"
          },
          {
           "namespace": "rjl://claims/sources",
-          "name": "policy_admin.POLICY"
+          "name": "example_source.TABLE_D"
          }
         ],
         "outputs": [
@@ -2685,8 +5205,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "PartyRef",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_16",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2700,8 +5220,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "PartyKind",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_15",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2715,8 +5235,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "Name",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_07",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2730,8 +5250,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.PARTY",
-                "field": "DOB",
+                "name": "example_source.TABLE_C",
+                "field": "COLUMN_03",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2762,8 +5282,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "PolicyNumber",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_18",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2777,8 +5297,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "PlanType",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_17",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2792,8 +5312,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "EffDate",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_04",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2807,8 +5327,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "policy_admin.POLICY",
-                "field": "OwnerPartyRef",
+                "name": "example_source.TABLE_D",
+                "field": "COLUMN_09",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2839,8 +5359,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "CLM_NO",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_02",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2854,8 +5374,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "POL_NUM",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_14",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2869,8 +5389,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "CLMT_PTY_ID",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_01",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2884,8 +5404,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "INSD_PTY_ID",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_05",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2899,8 +5419,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "NTC_DT",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_06",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2914,8 +5434,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "STAT_CD",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_19",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2929,8 +5449,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_MSTR",
-                "field": "OS_RSV_AMT",
+                "name": "example_source.TABLE_A",
+                "field": "COLUMN_08",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2966,8 +5486,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_ID",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_13",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2981,8 +5501,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "CLM_NO",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_02",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -2996,8 +5516,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PAYEE_PTY",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_10",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -3011,8 +5531,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_AMT",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_11",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -3026,8 +5546,8 @@
               "inputFields": [
                {
                 "namespace": "rjl://claims/sources",
-                "name": "claims_core.CLM_PMT",
-                "field": "PMT_DT",
+                "name": "example_source.TABLE_B",
+                "field": "COLUMN_12",
                 "transformations": [
                  {
                   "type": "DIRECT",
@@ -3750,19 +6270,19 @@
       "estimate": {
        "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
        "sources": {
-        "claims_core.CLM_MSTR": {
+        "example_source.TABLE_A": {
          "rows": 12,
          "bytes": 639
         },
-        "claims_core.CLM_PMT": {
+        "example_source.TABLE_B": {
          "rows": 5,
          "bytes": 243
         },
-        "policy_admin.PARTY": {
+        "example_source.TABLE_C": {
          "rows": 10,
          "bytes": 442
         },
-        "policy_admin.POLICY": {
+        "example_source.TABLE_D": {
          "rows": 3,
          "bytes": 137
         }
