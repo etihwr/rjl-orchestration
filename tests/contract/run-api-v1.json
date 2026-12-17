@@ -1,0 +1,3899 @@
+{
+ "about": "Recorded run API v1 exchanges from the engine's run API test server, replayed by tests/contract/replay_engine.py. IDs, hashes and SQL text are example values.",
+ "api_version": "v1",
+ "recorded_on": "2026-12-17",
+ "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+ "scenarios": {
+  "rjl-runs/test_a_client_runner_runs_the_ticket_and_the_engine_decides": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "dbx:1:programs"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "external",
+      "queue": false,
+      "target": "claims-snowflake",
+      "mode": "programs",
+      "adapter": "snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000001"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000001",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "external",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000001",
+       "started_at": "2026-12-17T01:22:27+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002"
+       ],
+       "phase": "awaiting_ticket",
+       "attestation_deadline": "2026-12-17T03:22:27+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000001",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000001",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "running",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "external",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000001",
+      "started_at": "2026-12-17T01:22:27+00:00",
+      "counts": {
+       "read": 0,
+       "merged": 0,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000001",
+       "00000000-0000-4000-8000-000000000002",
+       "00000000-0000-4000-8000-000000000003"
+      ],
+      "phase": "awaiting_attestation",
+      "attestation_deadline": "2026-12-17T03:22:27+00:00",
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000004",
+      "ticket": {
+       "mode": "programs",
+       "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "dialect": "snowflake",
+       "last_watermarks": {
+        "party": null,
+        "policy": null,
+        "claim": null,
+        "payment": null
+       },
+       "programs": [
+        {
+         "table": "party",
+         "sha256": "553295e4b848bee781c30a0c86a5b731330806eaaca214de195e48761b8a61ee",
+         "groups": [
+          [
+           "SELECT 'example statement 1'"
+          ],
+          [
+           "SELECT 'example statement 2'"
+          ],
+          [
+           "SELECT 'example statement 3'"
+          ]
+         ]
+        },
+        {
+         "table": "policy",
+         "sha256": "fd0fe62cd20e6923c737ebc8ddf03e8fa25cf201c3b5fbf15659ab22a3a08d7c",
+         "groups": [
+          [
+           "SELECT 'example statement 4'"
+          ],
+          [
+           "SELECT 'example statement 5'"
+          ],
+          [
+           "SELECT 'example statement 6'"
+          ]
+         ]
+        },
+        {
+         "table": "claim",
+         "sha256": "c03a8b8fb97996492099484e49f1ebe4cb6f10cd2ca37ae70920e70c1a14c0d3",
+         "groups": [
+          [
+           "SELECT 'example statement 7'"
+          ],
+          [
+           "SELECT 'example statement 8'"
+          ],
+          [
+           "SELECT 'example statement 9'",
+           "SELECT 'example statement 10'",
+           "SELECT 'example statement 11'",
+           "SELECT 'example statement 12'"
+          ]
+         ]
+        },
+        {
+         "table": "payment",
+         "sha256": "1fe700bc3cb6885eb37de560ff2965c688bc3b0aee78780187a585fb0c45ec71",
+         "groups": [
+          [
+           "SELECT 'example statement 13'"
+          ],
+          [
+           "SELECT 'example statement 14'"
+          ],
+          [
+           "SELECT 'example statement 15'"
+          ]
+         ]
+        }
+       ],
+       "run_id": "RUN-0000000000000001",
+       "deadline": "2026-12-17T03:22:27+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs/RUN-0000000000000001/attestations",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "attest:RUN-0000000000000001"
+     },
+     "body": {
+      "programs": [
+       {
+        "table": "party",
+        "sha256": "553295e4b848bee781c30a0c86a5b731330806eaaca214de195e48761b8a61ee"
+       },
+       {
+        "table": "policy",
+        "sha256": "fd0fe62cd20e6923c737ebc8ddf03e8fa25cf201c3b5fbf15659ab22a3a08d7c"
+       },
+       {
+        "table": "claim",
+        "sha256": "c03a8b8fb97996492099484e49f1ebe4cb6f10cd2ca37ae70920e70c1a14c0d3"
+       },
+       {
+        "table": "payment",
+        "sha256": "1fe700bc3cb6885eb37de560ff2965c688bc3b0aee78780187a585fb0c45ec71"
+       }
+      ],
+      "query_ids": [
+       "q-1",
+       "q-2",
+       "q-3",
+       "q-4",
+       "q-5",
+       "q-6",
+       "q-7",
+       "q-8",
+       "q-9",
+       "q-10",
+       "q-11",
+       "q-12"
+      ],
+      "counts": {},
+      "timings": {}
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000001",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "reconciling",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "external",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000001",
+       "started_at": "2026-12-17T01:22:27+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000005"
+       ],
+       "phase": "reconciling",
+       "attestation_deadline": "2026-12-17T03:22:27+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000001",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000001",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "failed",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "external",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000001",
+      "started_at": "2026-12-17T01:22:27+00:00",
+      "finished_at": "2026-12-17T01:22:27+00:00",
+      "counts": {
+       "read": 0,
+       "merged": 0,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000001",
+       "00000000-0000-4000-8000-000000000002",
+       "00000000-0000-4000-8000-000000000003",
+       "00000000-0000-4000-8000-000000000005",
+       "00000000-0000-4000-8000-000000000006"
+      ],
+      "code": "run_failed",
+      "retryable": false,
+      "attestation_deadline": "2026-12-17T03:22:27+00:00",
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000007",
+      "ticket": {
+       "mode": "programs",
+       "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "dialect": "snowflake",
+       "last_watermarks": {
+        "party": null,
+        "policy": null,
+        "claim": null,
+        "payment": null
+       },
+       "programs": [
+        {
+         "table": "party",
+         "sha256": "553295e4b848bee781c30a0c86a5b731330806eaaca214de195e48761b8a61ee",
+         "groups": [
+          [
+           "SELECT 'example statement 1'"
+          ],
+          [
+           "SELECT 'example statement 2'"
+          ],
+          [
+           "SELECT 'example statement 3'"
+          ]
+         ]
+        },
+        {
+         "table": "policy",
+         "sha256": "fd0fe62cd20e6923c737ebc8ddf03e8fa25cf201c3b5fbf15659ab22a3a08d7c",
+         "groups": [
+          [
+           "SELECT 'example statement 4'"
+          ],
+          [
+           "SELECT 'example statement 5'"
+          ],
+          [
+           "SELECT 'example statement 6'"
+          ]
+         ]
+        },
+        {
+         "table": "claim",
+         "sha256": "c03a8b8fb97996492099484e49f1ebe4cb6f10cd2ca37ae70920e70c1a14c0d3",
+         "groups": [
+          [
+           "SELECT 'example statement 7'"
+          ],
+          [
+           "SELECT 'example statement 8'"
+          ],
+          [
+           "SELECT 'example statement 9'",
+           "SELECT 'example statement 10'",
+           "SELECT 'example statement 11'",
+           "SELECT 'example statement 12'"
+          ]
+         ]
+        },
+        {
+         "table": "payment",
+         "sha256": "1fe700bc3cb6885eb37de560ff2965c688bc3b0aee78780187a585fb0c45ec71",
+         "groups": [
+          [
+           "SELECT 'example statement 13'"
+          ],
+          [
+           "SELECT 'example statement 14'"
+          ],
+          [
+           "SELECT 'example statement 15'"
+          ]
+         ]
+        }
+       ],
+       "run_id": "RUN-0000000000000001",
+       "deadline": "2026-12-17T03:22:27+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000001",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000001",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "failed",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "external",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000001",
+      "started_at": "2026-12-17T01:22:27+00:00",
+      "finished_at": "2026-12-17T01:22:27+00:00",
+      "counts": {
+       "read": 0,
+       "merged": 0,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000001",
+       "00000000-0000-4000-8000-000000000002",
+       "00000000-0000-4000-8000-000000000003",
+       "00000000-0000-4000-8000-000000000005",
+       "00000000-0000-4000-8000-000000000006"
+      ],
+      "code": "run_failed",
+      "retryable": false,
+      "attestation_deadline": "2026-12-17T03:22:27+00:00",
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000008",
+      "ticket": {
+       "mode": "programs",
+       "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "dialect": "snowflake",
+       "last_watermarks": {
+        "party": null,
+        "policy": null,
+        "claim": null,
+        "payment": null
+       },
+       "programs": [
+        {
+         "table": "party",
+         "sha256": "553295e4b848bee781c30a0c86a5b731330806eaaca214de195e48761b8a61ee",
+         "groups": [
+          [
+           "SELECT 'example statement 1'"
+          ],
+          [
+           "SELECT 'example statement 2'"
+          ],
+          [
+           "SELECT 'example statement 3'"
+          ]
+         ]
+        },
+        {
+         "table": "policy",
+         "sha256": "fd0fe62cd20e6923c737ebc8ddf03e8fa25cf201c3b5fbf15659ab22a3a08d7c",
+         "groups": [
+          [
+           "SELECT 'example statement 4'"
+          ],
+          [
+           "SELECT 'example statement 5'"
+          ],
+          [
+           "SELECT 'example statement 6'"
+          ]
+         ]
+        },
+        {
+         "table": "claim",
+         "sha256": "c03a8b8fb97996492099484e49f1ebe4cb6f10cd2ca37ae70920e70c1a14c0d3",
+         "groups": [
+          [
+           "SELECT 'example statement 7'"
+          ],
+          [
+           "SELECT 'example statement 8'"
+          ],
+          [
+           "SELECT 'example statement 9'",
+           "SELECT 'example statement 10'",
+           "SELECT 'example statement 11'",
+           "SELECT 'example statement 12'"
+          ]
+         ]
+        },
+        {
+         "table": "payment",
+         "sha256": "1fe700bc3cb6885eb37de560ff2965c688bc3b0aee78780187a585fb0c45ec71",
+         "groups": [
+          [
+           "SELECT 'example statement 13'"
+          ],
+          [
+           "SELECT 'example statement 14'"
+          ],
+          [
+           "SELECT 'example statement 15'"
+          ]
+         ]
+        }
+       ],
+       "run_id": "RUN-0000000000000001",
+       "deadline": "2026-12-17T03:22:27+00:00"
+      }
+     }
+    }
+   }
+  ],
+  "airflow-provider-rjl": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:load:manual__2026-12-17T01:22:37.665666_00:00:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000002"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000002",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000002",
+       "started_at": "2026-12-17T01:22:37+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000009",
+        "00000000-0000-4000-8000-000000000010"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000002",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000002",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000002",
+      "started_at": "2026-12-17T01:22:37+00:00",
+      "finished_at": "2026-12-17T01:22:37+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000009",
+       "00000000-0000-4000-8000-000000000010",
+       "00000000-0000-4000-8000-000000000011"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000012"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:load:manual__2026-12-17T01:22:37.665666_00:00:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json",
+      "idempotent-replayed": "true"
+     },
+     "body": {
+      "api_version": "v1",
+      "request_audit_id": "00000000-0000-4000-8000-000000000013",
+      "run": {
+       "run_id": "RUN-0000000000000002",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "succeeded",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000002",
+       "started_at": "2026-12-17T01:22:37+00:00",
+       "finished_at": "2026-12-17T01:22:37+00:00",
+       "counts": {
+        "read": 3,
+        "merged": 3,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000009",
+        "00000000-0000-4000-8000-000000000010",
+        "00000000-0000-4000-8000-000000000011"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:old:manual__refusal:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 409,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/design_changed",
+      "code": "design_changed",
+      "title": "The design named is not the approved design version",
+      "status": 409,
+      "detail": "The design named is not the approved design version.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000014"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:d:manual__d:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "delivery",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 403,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=7, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/run_grant_missing",
+      "code": "run_grant_missing",
+      "title": "No approved run grant covers this identity, product and run type",
+      "status": 403,
+      "detail": "Ask a first-line person to request a run grant; an independent person approves it.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000015"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/plans",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:p:manual__p:-1:plan"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "plan_id": "PLAN-000000000001",
+      "digest": "12d4bb3da5785963f27f012db3f9a453d0c420e3952bc9516631e7348fcbeda4",
+      "created_at": "2026-12-17T01:22:37+00:00",
+      "expires_at": "2026-12-18T01:22:37+00:00",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "version": null,
+       "delivery_id": "DLV-0001"
+      },
+      "grant_id": "RG-0000000002",
+      "programs": [
+       {
+        "table": "party",
+        "strategy": "full",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "bc0b79004a37e113c331688868f23f647b7e81c088de5d521a03a2c66a55b28c",
+        "statements": [
+         "SELECT 'example statement 16'",
+         "SELECT 'example statement 17'",
+         "SELECT 'example statement 18'"
+        ]
+       },
+       {
+        "table": "policy",
+        "strategy": "full",
+        "history": "scd1",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "811b9e5633eb621407c686bd7a113bedbd4575ecd795c15e12e77d97f998d4f2",
+        "statements": [
+         "SELECT 'example statement 19'",
+         "SELECT 'example statement 20'",
+         "SELECT 'example statement 21'"
+        ]
+       },
+       {
+        "table": "claim",
+        "strategy": "full",
+        "history": "scd2",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "6836906b65d74e2725afd49c59a2513485ec6c44cac2f17d9a85dcab9b9810b3",
+        "statements": [
+         "SELECT 'example statement 22'",
+         "SELECT 'example statement 23'",
+         "SELECT 'example statement 9'",
+         "SELECT 'example statement 24'",
+         "SELECT 'example statement 25'",
+         "SELECT 'example statement 12'"
+        ]
+       },
+       {
+        "table": "payment",
+        "strategy": "watermark",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "fe2b1983c98f6410572188f6d4fe07ee580caab48d3b662e1a141ffd42552f55",
+        "statements": [
+         "SELECT 'example statement 26'",
+         "SELECT 'example statement 27'",
+         "SELECT 'example statement 28'"
+        ]
+       }
+      ],
+      "estimate": {
+       "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
+       "sources": {
+        "claims_core.CLM_MSTR": {
+         "rows": 12,
+         "bytes": 639
+        },
+        "claims_core.CLM_PMT": {
+         "rows": 5,
+         "bytes": 243
+        },
+        "policy_admin.PARTY": {
+         "rows": 10,
+         "bytes": 442
+        },
+        "policy_admin.POLICY": {
+         "rows": 3,
+         "bytes": 137
+        }
+       },
+       "rows": 30,
+       "bytes": 1461,
+       "cost": {
+        "unit": "credits",
+        "estimate": 1e-06
+       }
+      },
+      "refusals": [],
+      "would_start": true,
+      "api_version": "v1",
+      "audit_id": "00000000-0000-4000-8000-000000000016"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/plans",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "rjl_claims_nightly:plan:manual__2026-12-17T01:22:39.912593_00:00:-1:plan"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "plan_id": "PLAN-000000000002",
+      "digest": "12d4bb3da5785963f27f012db3f9a453d0c420e3952bc9516631e7348fcbeda4",
+      "created_at": "2026-12-17T01:22:41+00:00",
+      "expires_at": "2026-12-18T01:22:41+00:00",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "version": null,
+       "delivery_id": "DLV-0001"
+      },
+      "grant_id": "RG-0000000002",
+      "programs": [
+       {
+        "table": "party",
+        "strategy": "full",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "bc0b79004a37e113c331688868f23f647b7e81c088de5d521a03a2c66a55b28c",
+        "statements": [
+         "SELECT 'example statement 16'",
+         "SELECT 'example statement 17'",
+         "SELECT 'example statement 18'"
+        ]
+       },
+       {
+        "table": "policy",
+        "strategy": "full",
+        "history": "scd1",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "811b9e5633eb621407c686bd7a113bedbd4575ecd795c15e12e77d97f998d4f2",
+        "statements": [
+         "SELECT 'example statement 19'",
+         "SELECT 'example statement 20'",
+         "SELECT 'example statement 21'"
+        ]
+       },
+       {
+        "table": "claim",
+        "strategy": "full",
+        "history": "scd2",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "6836906b65d74e2725afd49c59a2513485ec6c44cac2f17d9a85dcab9b9810b3",
+        "statements": [
+         "SELECT 'example statement 22'",
+         "SELECT 'example statement 23'",
+         "SELECT 'example statement 9'",
+         "SELECT 'example statement 24'",
+         "SELECT 'example statement 25'",
+         "SELECT 'example statement 12'"
+        ]
+       },
+       {
+        "table": "payment",
+        "strategy": "watermark",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "fe2b1983c98f6410572188f6d4fe07ee580caab48d3b662e1a141ffd42552f55",
+        "statements": [
+         "SELECT 'example statement 26'",
+         "SELECT 'example statement 27'",
+         "SELECT 'example statement 28'"
+        ]
+       }
+      ],
+      "estimate": {
+       "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
+       "sources": {
+        "claims_core.CLM_MSTR": {
+         "rows": 12,
+         "bytes": 639
+        },
+        "claims_core.CLM_PMT": {
+         "rows": 5,
+         "bytes": 243
+        },
+        "policy_admin.PARTY": {
+         "rows": 10,
+         "bytes": 442
+        },
+        "policy_admin.POLICY": {
+         "rows": 3,
+         "bytes": 137
+        }
+       },
+       "rows": 30,
+       "bytes": 1461,
+       "cost": {
+        "unit": "credits",
+        "estimate": 1e-06
+       }
+      },
+      "refusals": [],
+      "would_start": true,
+      "api_version": "v1",
+      "audit_id": "00000000-0000-4000-8000-000000000017"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "rjl_claims_nightly:load:manual__2026-12-17T01:22:39.912593_00:00:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0",
+      "location": "/v1/runs/RUN-0000000000000003"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000003",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000002",
+       "started_at": "2026-12-17T01:22:42+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000018",
+        "00000000-0000-4000-8000-000000000019"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000003",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000003",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000002",
+      "started_at": "2026-12-17T01:22:42+00:00",
+      "finished_at": "2026-12-17T01:22:42+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000018",
+       "00000000-0000-4000-8000-000000000019",
+       "00000000-0000-4000-8000-000000000020"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000021"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000003",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000003",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000002",
+      "started_at": "2026-12-17T01:22:42+00:00",
+      "finished_at": "2026-12-17T01:22:42+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000018",
+       "00000000-0000-4000-8000-000000000019",
+       "00000000-0000-4000-8000-000000000020"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000022"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:s:manual__sensor:-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0",
+      "location": "/v1/runs/RUN-0000000000000004"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000004",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000002",
+       "started_at": "2026-12-17T01:22:45+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000023",
+        "00000000-0000-4000-8000-000000000024"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000004",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000004",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000002",
+      "started_at": "2026-12-17T01:22:45+00:00",
+      "finished_at": "2026-12-17T01:22:45+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000023",
+       "00000000-0000-4000-8000-000000000024",
+       "00000000-0000-4000-8000-000000000025"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000026"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000004",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000004",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000002",
+      "started_at": "2026-12-17T01:22:45+00:00",
+      "finished_at": "2026-12-17T01:22:45+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000023",
+       "00000000-0000-4000-8000-000000000024",
+       "00000000-0000-4000-8000-000000000025"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000027"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_a_revoked_grant_refuses_and_a_failed_reconciliation_is_a_data_check": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "k:rev"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 403,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/run_grant_revoked",
+      "code": "run_grant_revoked",
+      "title": "The run grant was revoked",
+      "status": 403,
+      "detail": "The run grant was revoked.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000028"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "k:fail"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0",
+      "location": "/v1/runs/RUN-0000000000000005"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000005",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000003",
+       "started_at": "2026-12-17T01:22:28+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000029",
+        "00000000-0000-4000-8000-000000000030"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000005",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000005",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "failed",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000003",
+      "started_at": "2026-12-17T01:22:28+00:00",
+      "finished_at": "2026-12-17T01:22:28+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 0,
+       "held": 3,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000029",
+       "00000000-0000-4000-8000-000000000030",
+       "00000000-0000-4000-8000-000000000031"
+      ],
+      "code": "reconciliation_failed",
+      "retryable": false,
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000032"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_a_runner_holding_other_sql_is_refused_by_the_engine": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "dbx:2:programs"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "external",
+      "queue": false,
+      "target": "claims-snowflake",
+      "mode": "programs",
+      "adapter": "snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000006"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000006",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "external",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000004",
+       "started_at": "2026-12-17T01:22:28+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000033",
+        "00000000-0000-4000-8000-000000000034"
+       ],
+       "phase": "awaiting_ticket",
+       "attestation_deadline": "2026-12-17T03:22:28+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000006",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000006",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "running",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "external",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000004",
+      "started_at": "2026-12-17T01:22:28+00:00",
+      "counts": {
+       "read": 0,
+       "merged": 0,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000033",
+       "00000000-0000-4000-8000-000000000034",
+       "00000000-0000-4000-8000-000000000035"
+      ],
+      "phase": "awaiting_attestation",
+      "attestation_deadline": "2026-12-17T03:22:28+00:00",
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000036",
+      "ticket": {
+       "mode": "programs",
+       "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "dialect": "snowflake",
+       "last_watermarks": {
+        "party": null,
+        "policy": null,
+        "claim": null,
+        "payment": null
+       },
+       "programs": [
+        {
+         "table": "party",
+         "sha256": "2d3d990f520b18e1fb4b16c41726e8f1e3952ccf7e03145c083c5442ff0513de",
+         "groups": [
+          [
+           "SELECT 'example statement 1'"
+          ],
+          [
+           "SELECT 'example statement 29'"
+          ],
+          [
+           "SELECT 'example statement 3'"
+          ]
+         ]
+        },
+        {
+         "table": "policy",
+         "sha256": "04393ef4862f063a274961af5beaf45d2e9cea9e9c60730c7900cb2cb3418146",
+         "groups": [
+          [
+           "SELECT 'example statement 4'"
+          ],
+          [
+           "SELECT 'example statement 30'"
+          ],
+          [
+           "SELECT 'example statement 31'"
+          ]
+         ]
+        },
+        {
+         "table": "claim",
+         "sha256": "ce7d3954f0a3e2f7f9af570cc90036712eaf760d806e964329c558c3e58afb40",
+         "groups": [
+          [
+           "SELECT 'example statement 7'"
+          ],
+          [
+           "SELECT 'example statement 32'"
+          ],
+          [
+           "SELECT 'example statement 9'",
+           "SELECT 'example statement 33'",
+           "SELECT 'example statement 34'",
+           "SELECT 'example statement 12'"
+          ]
+         ]
+        },
+        {
+         "table": "payment",
+         "sha256": "c0008c8b04a1716ee21644003dd0e4b6ba316d25e21857dea4153429f68341db",
+         "groups": [
+          [
+           "SELECT 'example statement 13'"
+          ],
+          [
+           "SELECT 'example statement 35'"
+          ],
+          [
+           "SELECT 'example statement 15'"
+          ]
+         ]
+        }
+       ],
+       "run_id": "RUN-0000000000000006",
+       "deadline": "2026-12-17T03:22:28+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs/RUN-0000000000000006/attestations",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "attest:RUN-0000000000000006"
+     },
+     "body": {
+      "programs": [
+       {
+        "table": "party",
+        "sha256": "changed:8ca542f2b3b0739e3938e789d9b18e2e25984d35076dc6ec897ea0da"
+       },
+       {
+        "table": "policy",
+        "sha256": "changed:8ca542f2b3b0739e3938e789d9b18e2e25984d35076dc6ec897ea0da"
+       },
+       {
+        "table": "claim",
+        "sha256": "changed:8ca542f2b3b0739e3938e789d9b18e2e25984d35076dc6ec897ea0da"
+       },
+       {
+        "table": "payment",
+        "sha256": "changed:8ca542f2b3b0739e3938e789d9b18e2e25984d35076dc6ec897ea0da"
+       }
+      ],
+      "query_ids": [],
+      "counts": {},
+      "timings": {}
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000006",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "failed",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "external",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000004",
+       "started_at": "2026-12-17T01:22:28+00:00",
+       "finished_at": "2026-12-17T01:22:28+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000033",
+        "00000000-0000-4000-8000-000000000034",
+        "00000000-0000-4000-8000-000000000035",
+        "00000000-0000-4000-8000-000000000037",
+        "00000000-0000-4000-8000-000000000038"
+       ],
+       "code": "programs_changed",
+       "retryable": false,
+       "attestation_deadline": "2026-12-17T03:22:28+00:00"
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000006",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000006",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "failed",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "external",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000004",
+      "started_at": "2026-12-17T01:22:28+00:00",
+      "finished_at": "2026-12-17T01:22:28+00:00",
+      "counts": {
+       "read": 0,
+       "merged": 0,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000033",
+       "00000000-0000-4000-8000-000000000034",
+       "00000000-0000-4000-8000-000000000035",
+       "00000000-0000-4000-8000-000000000037",
+       "00000000-0000-4000-8000-000000000038"
+      ],
+      "code": "programs_changed",
+      "retryable": false,
+      "attestation_deadline": "2026-12-17T03:22:28+00:00",
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000039",
+      "ticket": {
+       "mode": "programs",
+       "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "dialect": "snowflake",
+       "last_watermarks": {
+        "party": null,
+        "policy": null,
+        "claim": null,
+        "payment": null
+       },
+       "programs": [
+        {
+         "table": "party",
+         "sha256": "2d3d990f520b18e1fb4b16c41726e8f1e3952ccf7e03145c083c5442ff0513de",
+         "groups": [
+          [
+           "SELECT 'example statement 1'"
+          ],
+          [
+           "SELECT 'example statement 29'"
+          ],
+          [
+           "SELECT 'example statement 3'"
+          ]
+         ]
+        },
+        {
+         "table": "policy",
+         "sha256": "04393ef4862f063a274961af5beaf45d2e9cea9e9c60730c7900cb2cb3418146",
+         "groups": [
+          [
+           "SELECT 'example statement 4'"
+          ],
+          [
+           "SELECT 'example statement 30'"
+          ],
+          [
+           "SELECT 'example statement 31'"
+          ]
+         ]
+        },
+        {
+         "table": "claim",
+         "sha256": "ce7d3954f0a3e2f7f9af570cc90036712eaf760d806e964329c558c3e58afb40",
+         "groups": [
+          [
+           "SELECT 'example statement 7'"
+          ],
+          [
+           "SELECT 'example statement 32'"
+          ],
+          [
+           "SELECT 'example statement 9'",
+           "SELECT 'example statement 33'",
+           "SELECT 'example statement 34'",
+           "SELECT 'example statement 12'"
+          ]
+         ]
+        },
+        {
+         "table": "payment",
+         "sha256": "c0008c8b04a1716ee21644003dd0e4b6ba316d25e21857dea4153429f68341db",
+         "groups": [
+          [
+           "SELECT 'example statement 13'"
+          ],
+          [
+           "SELECT 'example statement 35'"
+          ],
+          [
+           "SELECT 'example statement 15'"
+          ]
+         ]
+        }
+       ],
+       "run_id": "RUN-0000000000000006",
+       "deadline": "2026-12-17T03:22:28+00:00"
+      }
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_another_design_version_is_a_governance_refusal": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "k:old"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 409,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/design_changed",
+      "code": "design_changed",
+      "title": "The design named is not the approved design version",
+      "status": 409,
+      "detail": "The design named is not the approved design version.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000040"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_plan_and_readiness": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/plans",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "k:plan"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "plan_id": "PLAN-000000000003",
+      "digest": "6e22e0988b2c166de06a7578b279d9110826dab91fddd018cbb60eece6951738",
+      "created_at": "2026-12-17T01:22:31+00:00",
+      "expires_at": "2026-12-18T01:22:31+00:00",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "version": null,
+       "delivery_id": "DLV-0001"
+      },
+      "grant_id": "RG-0000000005",
+      "programs": [
+       {
+        "table": "party",
+        "strategy": "full",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "bc0b79004a37e113c331688868f23f647b7e81c088de5d521a03a2c66a55b28c",
+        "statements": [
+         "SELECT 'example statement 16'",
+         "SELECT 'example statement 17'",
+         "SELECT 'example statement 18'"
+        ]
+       },
+       {
+        "table": "policy",
+        "strategy": "full",
+        "history": "scd1",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "811b9e5633eb621407c686bd7a113bedbd4575ecd795c15e12e77d97f998d4f2",
+        "statements": [
+         "SELECT 'example statement 19'",
+         "SELECT 'example statement 20'",
+         "SELECT 'example statement 21'"
+        ]
+       },
+       {
+        "table": "claim",
+        "strategy": "full",
+        "history": "scd2",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "6836906b65d74e2725afd49c59a2513485ec6c44cac2f17d9a85dcab9b9810b3",
+        "statements": [
+         "SELECT 'example statement 22'",
+         "SELECT 'example statement 23'",
+         "SELECT 'example statement 9'",
+         "SELECT 'example statement 24'",
+         "SELECT 'example statement 25'",
+         "SELECT 'example statement 12'"
+        ]
+       },
+       {
+        "table": "payment",
+        "strategy": "watermark",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "fe2b1983c98f6410572188f6d4fe07ee580caab48d3b662e1a141ffd42552f55",
+        "statements": [
+         "SELECT 'example statement 26'",
+         "SELECT 'example statement 27'",
+         "SELECT 'example statement 28'"
+        ]
+       }
+      ],
+      "estimate": {
+       "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
+       "sources": {
+        "claims_core.CLM_MSTR": {
+         "rows": 12,
+         "bytes": 639
+        },
+        "claims_core.CLM_PMT": {
+         "rows": 5,
+         "bytes": 243
+        },
+        "policy_admin.PARTY": {
+         "rows": 10,
+         "bytes": 442
+        },
+        "policy_admin.POLICY": {
+         "rows": 3,
+         "bytes": 137
+        }
+       },
+       "rows": 30,
+       "bytes": 1461,
+       "cost": {
+        "unit": "credits",
+        "estimate": 1e-06
+       }
+      },
+      "refusals": [],
+      "would_start": true,
+      "api_version": "v1",
+      "audit_id": "00000000-0000-4000-8000-000000000041"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/products/claims/readiness",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "product": "claims",
+      "targets": [
+       {
+        "target": "claims-databricks",
+        "design": {
+         "state": "not_approved",
+         "sha256": "2a8afa47496b1d2b1945ffda7e953b275657b9f2f2b36f1e05c843a1ceb59955"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-iceberg",
+        "design": {
+         "state": "not_approved",
+         "sha256": "060079af669c24cb606f936d1498b549fbee0ab8d032d46279fcfa9ae9840c7e"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-redshift",
+        "design": {
+         "state": "not_approved",
+         "sha256": "90dc76e88c8d791e9fa3f87c0c1f58ddc2210326931c95cb9a98c872e45a8932"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-snowflake",
+        "design": {
+         "version": 1,
+         "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+         "state": "approved"
+        },
+        "grants": [
+         {
+          "grant_id": "RG-0000000005",
+          "state": "approved",
+          "run_types": [
+           "load",
+           "backfill"
+          ],
+          "expires_at": "2027-03-17T01:22:31+00:00"
+         }
+        ],
+        "pending_approval_ids": [],
+        "last_run": null
+       }
+      ],
+      "freshness": [
+       {
+        "target": "claims-snowflake",
+        "max_age_minutes": 1440,
+        "last_success": "2026-12-16T01:22:31+00:00",
+        "due_at": "2026-12-17T01:22:31+00:00",
+        "state": "missed"
+       }
+      ],
+      "audit_id": "00000000-0000-4000-8000-000000000042"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_run_and_list_and_lineage": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "k:run:1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000007"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000007",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000006",
+       "started_at": "2026-12-17T01:22:31+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000043",
+        "00000000-0000-4000-8000-000000000044"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000007",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000007",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000006",
+      "started_at": "2026-12-17T01:22:31+00:00",
+      "finished_at": "2026-12-17T01:22:31+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000043",
+       "00000000-0000-4000-8000-000000000044",
+       "00000000-0000-4000-8000-000000000045"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000046"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs?product=claims",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "runs": [
+       {
+        "run_id": "RUN-0000000000000007",
+        "product": "claims",
+        "target": "claims-snowflake",
+        "state": "succeeded",
+        "environment": "test",
+        "run_type": "load",
+        "executor": "engine",
+        "design": {
+         "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+        },
+        "grant_id": "RG-0000000006",
+        "started_at": "2026-12-17T01:22:31+00:00",
+        "finished_at": "2026-12-17T01:22:31+00:00",
+        "counts": {
+         "read": 3,
+         "merged": 3,
+         "held": 0,
+         "deleted": 0
+        },
+        "watermark": {},
+        "audit_ids": [
+         "00000000-0000-4000-8000-000000000043",
+         "00000000-0000-4000-8000-000000000044",
+         "00000000-0000-4000-8000-000000000045"
+        ]
+       }
+      ],
+      "next_cursor": null,
+      "read_audit_id": "00000000-0000-4000-8000-000000000047"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000007/lineage",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "run_id": "RUN-0000000000000007",
+      "events": [
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "claims_core.CLM_MSTR"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "claims_core.CLM_PMT"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "policy_admin.PARTY"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "policy_admin.POLICY"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "PartyRef",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "PartyKind",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "Name",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "DOB",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "PolicyNumber",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "PlanType",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "EffDate",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "OwnerPartyRef",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "CLM_NO",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "POL_NUM",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "CLMT_PTY_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "INSD_PTY_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "NTC_DT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "STAT_CD",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "OS_RSV_AMT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "CLM_NO",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PAYEE_PTY",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_AMT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_DT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        ],
+        "eventType": "START",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000007"
+          }
+         }
+        }
+       },
+       {
+        "producer": "https://rjlsol.com/context-engine/run-api",
+        "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+        "job": {
+         "namespace": "rjl://claims",
+         "name": "claims-snowflake.load"
+        },
+        "inputs": [
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "claims_core.CLM_MSTR"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "claims_core.CLM_PMT"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "policy_admin.PARTY"
+         },
+         {
+          "namespace": "rjl://claims/sources",
+          "name": "policy_admin.POLICY"
+         }
+        ],
+        "outputs": [
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "party",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "party_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "PartyRef",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "party_type": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "PartyKind",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "full_name": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "Name",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "birth_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.PARTY",
+                "field": "DOB",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "policy",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "PolicyNumber",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_kind": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "PlanType",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "EffDate",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "policyholder_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "policy_admin.POLICY",
+                "field": "OwnerPartyRef",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "claim",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "CLM_NO",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "policy_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "POL_NUM",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claimant_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "CLMT_PTY_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "insured_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "INSD_PTY_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "notice_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "NTC_DT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "status": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "STAT_CD",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "outstanding_reserve": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_MSTR",
+                "field": "OS_RSV_AMT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": [
+             {
+              "assertion": "reconciliation",
+              "success": true
+             }
+            ]
+           }
+          }
+         },
+         {
+          "namespace": "rjl://claims/claims-snowflake",
+          "name": "payment",
+          "facets": {
+           "columnLineage": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+            "fields": {
+             "payment_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_ID",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "claim_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "CLM_NO",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "payee_id": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PAYEE_PTY",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "IDENTITY"
+                 }
+                ]
+               }
+              ]
+             },
+             "amount": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_AMT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             },
+             "paid_date": {
+              "inputFields": [
+               {
+                "namespace": "rjl://claims/sources",
+                "name": "claims_core.CLM_PMT",
+                "field": "PMT_DT",
+                "transformations": [
+                 {
+                  "type": "DIRECT",
+                  "subtype": "TRANSFORMATION"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           },
+           "dataQualityAssertions": {
+            "_producer": "https://rjlsol.com/context-engine/run-api",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+            "assertions": []
+           }
+          }
+         }
+        ],
+        "eventType": "COMPLETE",
+        "eventTime": "2026-12-17T01:22:31+00:00",
+        "run": {
+         "runId": "00000000-0000-4000-8000-000000000048",
+         "facets": {
+          "rjl_run": {
+           "_producer": "https://rjlsol.com/context-engine/run-api",
+           "_schemaURL": "https://rjlsol.com/schemas/rjl-run-facet/1",
+           "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+           "grant_id": "RG-0000000006",
+           "audit_ids": [
+            "00000000-0000-4000-8000-000000000043",
+            "00000000-0000-4000-8000-000000000044",
+            "00000000-0000-4000-8000-000000000045"
+           ],
+           "engine_run_id": "RUN-0000000000000007",
+           "state": "succeeded",
+           "code": null
+          }
+         }
+        }
+       }
+      ],
+      "read_audit_id": "00000000-0000-4000-8000-000000000049"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_start_and_wait_and_the_same_key_returns_the_same_run": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:load:r1:0"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000008"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000008",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000007",
+       "started_at": "2026-12-17T01:22:32+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000050",
+        "00000000-0000-4000-8000-000000000051"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:load:r1:0"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json",
+      "idempotent-replayed": "true"
+     },
+     "body": {
+      "api_version": "v1",
+      "request_audit_id": "00000000-0000-4000-8000-000000000052",
+      "run": {
+       "run_id": "RUN-0000000000000008",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "succeeded",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000007",
+       "started_at": "2026-12-17T01:22:32+00:00",
+       "finished_at": "2026-12-17T01:22:32+00:00",
+       "counts": {
+        "read": 3,
+        "merged": 3,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000050",
+        "00000000-0000-4000-8000-000000000051",
+        "00000000-0000-4000-8000-000000000053"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000008",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000008",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000007",
+      "started_at": "2026-12-17T01:22:32+00:00",
+      "finished_at": "2026-12-17T01:22:32+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000050",
+       "00000000-0000-4000-8000-000000000051",
+       "00000000-0000-4000-8000-000000000053"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000054"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "claims_nightly:load:r1:0"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "backfill",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake",
+      "window": {
+       "from": "2026-12-01",
+       "to": "2026-12-02"
+      }
+     }
+    },
+    "response": {
+     "status": 422,
+     "headers": {
+      "content-type": "application/problem+json"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/idempotency_key_reused",
+      "code": "idempotency_key_reused",
+      "title": "This idempotency key was used with a different request",
+      "status": 422,
+      "detail": "This idempotency key was used with a different request.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000055"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_step_functions_errors_carry_the_catalog_names": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "exec-1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 409,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/design_changed",
+      "code": "design_changed",
+      "title": "The design named is not the approved design version",
+      "status": 409,
+      "detail": "The design named is not the approved design version.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000056"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "exec-2"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0",
+      "location": "/v1/runs/RUN-0000000000000009"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000009",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000008",
+       "started_at": "2026-12-17T01:22:32+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000057",
+        "00000000-0000-4000-8000-000000000058"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000009",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000009",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000008",
+      "started_at": "2026-12-17T01:22:32+00:00",
+      "finished_at": "2026-12-17T01:22:32+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000057",
+       "00000000-0000-4000-8000-000000000058",
+       "00000000-0000-4000-8000-000000000059"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000060"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "exec-3"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=7, reset=0",
+      "location": "/v1/runs/RUN-0000000000000010"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000010",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000008",
+       "started_at": "2026-12-17T01:22:32+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000061",
+        "00000000-0000-4000-8000-000000000062"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000010",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000010",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "failed",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000008",
+      "started_at": "2026-12-17T01:22:32+00:00",
+      "finished_at": "2026-12-17T01:22:32+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 0,
+       "held": 3,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000061",
+       "00000000-0000-4000-8000-000000000062",
+       "00000000-0000-4000-8000-000000000063"
+      ],
+      "code": "reconciliation_failed",
+      "retryable": false,
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000064"
+     }
+    }
+   }
+  ],
+  "rjl-runs/test_the_cli_exit_codes_and_no_token_in_any_output": [
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "cli:1"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 202,
+     "headers": {
+      "content-type": "application/json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=9, reset=0",
+      "location": "/v1/runs/RUN-0000000000000011"
+     },
+     "body": {
+      "api_version": "v1",
+      "run": {
+       "run_id": "RUN-0000000000000011",
+       "product": "claims",
+       "target": "claims-snowflake",
+       "state": "running",
+       "environment": "test",
+       "run_type": "load",
+       "executor": "engine",
+       "design": {
+        "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+       },
+       "grant_id": "RG-0000000009",
+       "started_at": "2026-12-17T01:22:33+00:00",
+       "counts": {
+        "read": 0,
+        "merged": 0,
+        "held": 0,
+        "deleted": 0
+       },
+       "watermark": {},
+       "audit_ids": [
+        "00000000-0000-4000-8000-000000000065",
+        "00000000-0000-4000-8000-000000000066"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000011",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "run_id": "RUN-0000000000000011",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "state": "succeeded",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252"
+      },
+      "grant_id": "RG-0000000009",
+      "started_at": "2026-12-17T01:22:33+00:00",
+      "finished_at": "2026-12-17T01:22:33+00:00",
+      "counts": {
+       "read": 3,
+       "merged": 3,
+       "held": 0,
+       "deleted": 0
+      },
+      "watermark": {},
+      "audit_ids": [
+       "00000000-0000-4000-8000-000000000065",
+       "00000000-0000-4000-8000-000000000066",
+       "00000000-0000-4000-8000-000000000067"
+      ],
+      "api_version": "v1",
+      "read_audit_id": "00000000-0000-4000-8000-000000000068"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/runs",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "cli:2"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "executor": "engine",
+      "queue": false,
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 409,
+     "headers": {
+      "content-type": "application/problem+json",
+      "ratelimit-policy": "10;w=60",
+      "ratelimit": "limit=10, remaining=8, reset=0"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/design_changed",
+      "code": "design_changed",
+      "title": "The design named is not the approved design version",
+      "status": 409,
+      "detail": "The design named is not the approved design version.",
+      "retryable": false,
+      "catalog_version": "1",
+      "audit_id": "00000000-0000-4000-8000-000000000069"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "path": "/v1/plans",
+     "auth": "bearer",
+     "headers": {
+      "idempotency-key": "cli:3"
+     },
+     "body": {
+      "product": "claims",
+      "environment": "test",
+      "run_type": "load",
+      "design_sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+      "executor": "engine",
+      "target": "claims-snowflake"
+     }
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "plan_id": "PLAN-000000000004",
+      "digest": "b71a9d8de8cc1febe9f8dbb192bb59583491536bc4be2578a253aa86b0301aee",
+      "created_at": "2026-12-17T01:22:33+00:00",
+      "expires_at": "2026-12-18T01:22:33+00:00",
+      "product": "claims",
+      "target": "claims-snowflake",
+      "environment": "test",
+      "run_type": "load",
+      "executor": "engine",
+      "design": {
+       "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+       "version": null,
+       "delivery_id": "DLV-0001"
+      },
+      "grant_id": "RG-0000000009",
+      "programs": [
+       {
+        "table": "party",
+        "strategy": "full",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "bc0b79004a37e113c331688868f23f647b7e81c088de5d521a03a2c66a55b28c",
+        "statements": [
+         "SELECT 'example statement 16'",
+         "SELECT 'example statement 17'",
+         "SELECT 'example statement 18'"
+        ]
+       },
+       {
+        "table": "policy",
+        "strategy": "full",
+        "history": "scd1",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "811b9e5633eb621407c686bd7a113bedbd4575ecd795c15e12e77d97f998d4f2",
+        "statements": [
+         "SELECT 'example statement 19'",
+         "SELECT 'example statement 20'",
+         "SELECT 'example statement 21'"
+        ]
+       },
+       {
+        "table": "claim",
+        "strategy": "full",
+        "history": "scd2",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "6836906b65d74e2725afd49c59a2513485ec6c44cac2f17d9a85dcab9b9810b3",
+        "statements": [
+         "SELECT 'example statement 22'",
+         "SELECT 'example statement 23'",
+         "SELECT 'example statement 9'",
+         "SELECT 'example statement 24'",
+         "SELECT 'example statement 25'",
+         "SELECT 'example statement 12'"
+        ]
+       },
+       {
+        "table": "payment",
+        "strategy": "watermark",
+        "history": "none",
+        "last_watermark": null,
+        "window_from": null,
+        "program_shape_sha256": "fe2b1983c98f6410572188f6d4fe07ee580caab48d3b662e1a141ffd42552f55",
+        "statements": [
+         "SELECT 'example statement 26'",
+         "SELECT 'example statement 27'",
+         "SELECT 'example statement 28'"
+        ]
+       }
+      ],
+      "estimate": {
+       "label": "estimate: from the build's extract and a fixed rule of thumb, not from the target",
+       "sources": {
+        "claims_core.CLM_MSTR": {
+         "rows": 12,
+         "bytes": 639
+        },
+        "claims_core.CLM_PMT": {
+         "rows": 5,
+         "bytes": 243
+        },
+        "policy_admin.PARTY": {
+         "rows": 10,
+         "bytes": 442
+        },
+        "policy_admin.POLICY": {
+         "rows": 3,
+         "bytes": 137
+        }
+       },
+       "rows": 30,
+       "bytes": 1461,
+       "cost": {
+        "unit": "credits",
+        "estimate": 1e-06
+       }
+      },
+      "refusals": [],
+      "would_start": true,
+      "api_version": "v1",
+      "audit_id": "00000000-0000-4000-8000-000000000070"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/products/claims/readiness",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": {
+      "api_version": "v1",
+      "product": "claims",
+      "targets": [
+       {
+        "target": "claims-databricks",
+        "design": {
+         "state": "not_approved",
+         "sha256": "2a8afa47496b1d2b1945ffda7e953b275657b9f2f2b36f1e05c843a1ceb59955"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-iceberg",
+        "design": {
+         "state": "not_approved",
+         "sha256": "060079af669c24cb606f936d1498b549fbee0ab8d032d46279fcfa9ae9840c7e"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-redshift",
+        "design": {
+         "state": "not_approved",
+         "sha256": "90dc76e88c8d791e9fa3f87c0c1f58ddc2210326931c95cb9a98c872e45a8932"
+        },
+        "grants": [],
+        "pending_approval_ids": [],
+        "last_run": null
+       },
+       {
+        "target": "claims-snowflake",
+        "design": {
+         "version": 1,
+         "sha256": "8ee89711330c1ccf39a2e65ad12bbd7df4a4a2ee857f53b4823f00fecb7bd252",
+         "state": "approved"
+        },
+        "grants": [
+         {
+          "grant_id": "RG-0000000009",
+          "state": "approved",
+          "run_types": [
+           "load",
+           "backfill"
+          ],
+          "expires_at": "2027-03-17T01:22:33+00:00"
+         }
+        ],
+        "pending_approval_ids": [],
+        "last_run": {
+         "run_id": "RUN-0000000000000011",
+         "state": "succeeded",
+         "started_at": "2026-12-17T01:22:33+00:00",
+         "finished_at": "2026-12-17T01:22:33+00:00"
+        }
+       }
+      ],
+      "freshness": [
+       {
+        "target": "claims-snowflake",
+        "max_age_minutes": 1440,
+        "last_success": "2026-12-17T01:22:33+00:00",
+        "due_at": "2026-12-18T01:22:33+00:00",
+        "state": "fresh"
+       }
+      ],
+      "audit_id": "00000000-0000-4000-8000-000000000071"
+     }
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/v1/runs/RUN-0000000000000000",
+     "auth": "bearer",
+     "headers": {},
+     "body": null
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/problem+json"
+     },
+     "body": {
+      "type": "https://rjlsol.com/problems/run/not_found",
+      "code": "not_found",
+      "title": "No such run, plan or product for this identity",
+      "status": 404,
+      "detail": "No such run, plan or product for this identity.",
+      "retryable": false,
+      "catalog_version": "1",
+      "run_id": "RUN-0000000000000000",
+      "audit_id": "00000000-0000-4000-8000-000000000072"
+     }
+    }
+   }
+  ]
+ }
+}

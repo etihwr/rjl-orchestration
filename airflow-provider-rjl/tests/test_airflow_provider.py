@@ -1,8 +1,9 @@
 # Copyright 2026 RJL Solutions LLC
 # SPDX-License-Identifier: Apache-2.0
-"""airflow-provider-rjl in a local Airflow (2.10 and 3.1 tested) against the engine's own run API, served on 127.0.0.1
-by the run API test server in a separate process (real handler, authorizer, run grants and
-executor; a fake target). Sign-in is a workload identity token file, as on Kubernetes.
+"""airflow-provider-rjl in a local Airflow (2.10 and 3.1 tested) against the run API on 127.0.0.1: the engine's own
+test server in a separate process (real handler, authorizer, run grants and executor; a fake target) where it is
+available, otherwise a replay of the exchanges recorded from it (tests/contract/run-api-v1.json). Sign-in is a
+workload identity token file, as on Kubernetes.
 
 Run from a virtual environment with Apache Airflow installed and AIRFLOW_HOME set to a scratch directory:
     python -m pytest packages/airflow-provider-rjl/tests
@@ -45,6 +46,7 @@ from rjl.airflow.triggers.rjl import RjlRunTrigger  # noqa: E402
 
 ENGINE_PY = os.environ.get("RJL_ENGINE_PYTHON", shutil.which("python3") or "python3")
 FAKE = REPO / "tests" / "orch_fake_engine.py"
+CONTRACT = PKG.parent / "tests" / "contract"
 AF3 = airflow.__version__.startswith("3.")
 
 
@@ -107,13 +109,20 @@ class Unit(unittest.TestCase):
         self.assertNotRegex(text, r"rg_decide|/decide|/approve")
 
 
-@unittest.skipUnless(FAKE.exists(), "needs the run API test server, not yet published")
 class AgainstTheEngine(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.proc = subprocess.Popen([ENGINE_PY, str(FAKE)], stdout=subprocess.PIPE, text=True, cwd=str(REPO),
-                                    env=dict(os.environ, PYTHONPATH=""))
-        cls.info = json.loads(cls.proc.stdout.readline())
+        cls.proc = cls.replay = None
+        if FAKE.exists():
+            cls.proc = subprocess.Popen([ENGINE_PY, str(FAKE)], stdout=subprocess.PIPE, text=True, cwd=str(REPO),
+                                        env=dict(os.environ, PYTHONPATH=""))
+            cls.info = json.loads(cls.proc.stdout.readline())
+        else:  # the recorded exchanges, served in this process
+            sys.path.append(str(CONTRACT))  # after the package paths, which the example DAG test passes on
+            from replay_engine import ReplayEngine
+            cls.replay = ReplayEngine("airflow-provider-rjl").start()
+            cls.info = {"url": cls.replay.url, "token_file": str(cls.replay.token_file),
+                        "design_sha256": cls.replay.design["sha256"]}
         conn = {"conn_type": "rjl", "host": cls.info["url"],
                 "extra": {"auth": "oidc-file", "token_file": cls.info["token_file"]}}
         os.environ["AIRFLOW_CONN_RJL_DEFAULT"] = json.dumps(conn)
@@ -123,9 +132,13 @@ class AgainstTheEngine(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.proc.terminate()
-        cls.proc.wait(10)
-        cls.proc.stdout.close()
+        if cls.proc:
+            cls.proc.terminate()
+            cls.proc.wait(10)
+            cls.proc.stdout.close()
+        if cls.replay:
+            cls.replay.stop()
+            assert not cls.replay.unmatched, cls.replay.unmatched
 
     def op(self, **kw):
         return RjlBuildOperator(**dict(dict(task_id="load", product="claims", environment="test", design_sha256=self.sha,

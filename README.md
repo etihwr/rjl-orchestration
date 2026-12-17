@@ -40,8 +40,28 @@ Python 3.9 or newer.
     python -m pytest rjl-runs/tests
     AIRFLOW_HOME=$(mktemp -d) python -m unittest discover -s airflow-provider-rjl/tests
 
-The unit tests run anywhere. The contract tests need a run API test server, which is not yet published, and are
-skipped without it.
+The unit tests run anywhere. The contract tests check the clients against the run API. Without the engine they
+run against a recorded contract:
+
+- `tests/contract/run-api-v1.json` holds HTTP exchanges recorded from the engine's run API test server: for each
+  request, the method, path, idempotency key and JSON body; for each answer, the status, the headers that matter to
+  a client (`Content-Type`, `RateLimit`, `RateLimit-Policy`, `Retry-After`, `Location`, `Idempotent-Replayed`) and
+  the JSON body.
+- `tests/contract/replay_engine.py` serves those exchanges on 127.0.0.1 with the Python standard library. It
+  matches each request on method, path and request body, and maps each idempotency key the test sends to one
+  recorded key, so a repeated key gets the recorded repeat answer and a reused key with a different body gets the
+  recorded refusal. A request with no recorded answer fails the test.
+- Run IDs, grant IDs, audit IDs, hashes and SQL text in the recording are fixed example values. It holds no tokens,
+  signatures or account details.
+
+Two contract tests run only against the engine and are skipped with the replay: the refusal of expired or delegated
+tokens, because the replay cannot check a token signature, and the dbt build, because it needs the engine's dbt
+package builder. Where the engine's test server is importable (the maintainers' own checkout), the tests use it
+instead of the replay.
+
+The maintainers refresh the recording when the run API changes: they run these same tests against the engine's
+test server with every exchange captured, replace IDs, hashes and SQL text with example values, and commit the new
+`run-api-v1.json` after checking it by hand for anything that is not an example value.
 
 ## Contributing
 

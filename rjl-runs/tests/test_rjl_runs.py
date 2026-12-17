@@ -1,7 +1,8 @@
 # Copyright 2026 RJL Solutions LLC
 # SPDX-License-Identifier: Apache-2.0
-"""rjl-runs against a fake transport, and, where a run API test server is available, against the engine's run API
-served on 127.0.0.1 (the real handler, authorizer, run grants and executor, with a fake target)."""
+"""rjl-runs against a fake transport, and against the run API on 127.0.0.1: the engine's own test server (the real
+handler, authorizer, run grants and executor, with a fake target) where it is available, otherwise a replay of the
+exchanges recorded from it (tests/contract/run-api-v1.json)."""
 import io
 import json
 import os
@@ -15,6 +16,7 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 ENGINE_TESTS = HERE.parent.parent.parent / "tests"
+CONTRACT = HERE.parent.parent / "tests" / "contract"
 
 import rjl_runs as R  # noqa: E402
 from rjl_runs import cli  # noqa: E402
@@ -22,8 +24,15 @@ from rjl_runs import cli  # noqa: E402
 try:
     sys.path.insert(0, str(ENGINE_TESTS))
     from orch_fake_engine import FakeEngine  # noqa: E402
-except Exception:  # noqa: BLE001  without the test server the contract tests are skipped
+except Exception:  # noqa: BLE001  without the test server the contract tests replay the recorded exchanges
     FakeEngine = None
+    sys.path.insert(0, str(CONTRACT))
+    from replay_engine import ReplayEngine  # noqa: E402
+
+
+def needs_engine(reason):
+    """For a case the recorded exchanges cannot stand in for."""
+    return unittest.skipIf(FakeEngine is None, reason + "; runs only against the engine's test server")
 
 
 def fast(s):
@@ -166,19 +175,22 @@ class ClientCredentials(unittest.TestCase):
         self.assertIsNone(cm.exception.__cause__)
 
 
-@unittest.skipIf(FakeEngine is None, "needs the run API test server, not yet published")
 class AgainstTheEngine(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         os.environ.setdefault("TMPDIR", tempfile.gettempdir())
 
     def setUp(self):
-        self.e = FakeEngine().start()
+        if FakeEngine is not None:
+            self.e = FakeEngine().start()
+        else:
+            self.e = ReplayEngine("rjl-runs/" + self._testMethodName).start()
         self.c = R.Client(self.e.url, R.OidcAuth.from_file(self.e.token_file), sleep=fast)
         self.sha = self.e.design["sha256"]
 
     def tearDown(self):
         self.e.stop()
+        self.assertFalse(getattr(self.e, "unmatched", None), "requests with no recorded exchange")
 
     def start(self, key="claims_nightly:load:r1:0", **kw):
         return self.c.start("claims", "test", self.sha, target="claims-snowflake", idempotency_key=key, **kw)
@@ -227,6 +239,7 @@ class AgainstTheEngine(unittest.TestCase):
         t = next(x for x in r["targets"] if x["target"] == "claims-snowflake")
         self.assertEqual(t["design"]["state"], "approved")
 
+    @needs_engine("the replay cannot check token signatures, expiry or delegation")
     def test_an_expired_or_delegated_token_is_refused(self):
         self.e.refresh_token(life=-10)
         with self.assertRaises(R.UsageError):
@@ -258,6 +271,7 @@ class AgainstTheEngine(unittest.TestCase):
             json.loads(out.getvalue())
         self.assertTrue(all(h.get("authorization", "").startswith("Bearer ") for _, _, h in self.e.requests))
 
+    @needs_engine("needs the engine's dbt package builder")
     def test_dbt_build_opens_runs_and_attests(self):
         with tempfile.TemporaryDirectory() as d:
             r = self.c.start("claims", "test", self.sha, target="claims-snowflake", executor="external", mode="dbt",
