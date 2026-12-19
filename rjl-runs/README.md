@@ -78,5 +78,5 @@ Output is JSON on stdout; messages go to stderr. No token, secret or data value 
 
     python -m pytest rjl-runs/tests
 
-The unit tests run anywhere. The contract tests need a run API test server, which is not yet published, and are
-skipped without it.
+The unit tests run anywhere. Without the engine, the contract tests run against a recorded contract; see the
+Tests section of the repository README.
