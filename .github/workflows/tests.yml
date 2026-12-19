@@ -1,0 +1,46 @@
+# Runs the unit tests and the recorded-contract tests on every push and pull request.
+# Publishing is separate (publish.yml, release tags only).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rjl-runs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest ./rjl-runs
+      - run: python -m pytest rjl-runs/tests
+
+  airflow-provider-rjl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        airflow: ["2.10.5", "3.1.5"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install Apache Airflow with its published constraints
+        run: >
+          pip install "apache-airflow==${{ matrix.airflow }}"
+          --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${{ matrix.airflow }}/constraints-3.12.txt"
+      - run: pip install ./rjl-runs ./airflow-provider-rjl
+      - name: Test
+        run: |
+          export AIRFLOW_HOME="$(mktemp -d)"
+          python -m unittest discover -s airflow-provider-rjl/tests

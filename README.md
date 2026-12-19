@@ -1,5 +1,8 @@
 # RJL orchestration clients
 
+[![tests](https://github.com/etihwr/rjl-orchestration/actions/workflows/tests.yml/badge.svg)](https://github.com/etihwr/rjl-orchestration/actions/workflows/tests.yml)
+[![licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
+
 Run approved RJL data products from the scheduler your data team already uses.
 
 The RJL Context Engine decides whether a run may start: the data product must be the approved version, a named
@@ -7,7 +10,7 @@ person must have approved the run, and the run must be inside its agreed window 
 let Airflow, Databricks Workflows, AWS Step Functions, dbt and other schedulers ask for a run, wait for it and report
 the result. They cannot approve anything; approvals stay with people, in the engine.
 
-Licensed under Apache 2.0. Copyright 2026 RJL Solutions LLC.
+Licensed under Apache 2.0 (`LICENSE`). Copyright 2026 RJL Solutions LLC.
 
 ## What is here
 
