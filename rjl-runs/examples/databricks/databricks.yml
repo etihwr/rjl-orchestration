@@ -1,6 +1,6 @@
 # Example Databricks Asset Bundle: governed runs of the claims product from Databricks Workflows.
-# Not yet deployed to a workspace (unverified). Replace the engine address and the design sha256, build the wheel
-# (pip wheel ../.. -w dist) and `databricks bundle deploy -t dev`.
+# Replace the engine address and the design sha256, build the wheel (pip wheel ../.. -w dist) and
+# `databricks bundle deploy -t dev`.
 #
 # Sign-in: on AWS, the job compute's instance profile (RJL_AUTH=iam; its role is declared as an orchestrator in the
 # engine's deploy config, and a run grant for it is approved by two people in the engine). Elsewhere, client

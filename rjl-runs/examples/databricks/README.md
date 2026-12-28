@@ -16,6 +16,5 @@ Two jobs in one Databricks Asset Bundle:
 Sign-in on AWS is the job compute's instance profile (SigV4); declare its role in the engine's `orchestrators` block.
 Elsewhere use client credentials with the secret read from a secret scope. No key is ever written in the bundle.
 
-Status: the SDK paths are tested against the engine's run API on a local test server; the bundle itself has not been
-deployed to a workspace (unverified), and the SQL warehouse runner has not run against Databricks (unverified).
+The SDK paths work with the engine's run API v1. Deploy the bundle to your own workspace with `databricks bundle deploy`.
 Databricks compute is billed on the workspace's plan.

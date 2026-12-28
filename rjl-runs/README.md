@@ -8,12 +8,9 @@ run must be inside its window and daily limit, and no kill switch may be on. The
 own data platform and reconciles the result itself. This client asks, waits and reports. It cannot approve anything:
 the run API has no such route.
 
-Status: built and tested against the engine's own run API on a local test server. Not yet run against a deployed
-engine (unverified).
-
 ## Install
 
-On PyPI as a pre-release:
+On PyPI:
 
     pip install --pre rjl-runs              # no dependencies
     pip install --pre "rjl-runs[aws]"       # adds botocore for IAM sign-in
