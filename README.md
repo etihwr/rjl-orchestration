@@ -16,7 +16,7 @@ Licensed under Apache 2.0 (`LICENSE`). Copyright 2026 RJL Solutions LLC.
 
 | Package | What it gives your data team |
 | --- | --- |
-| [`rjl-runs`](rjl-runs/) | A Python client and command line: start, wait, plan and check runs; helpers for AWS Step Functions and Databricks Workflows; a dbt build wrapper; a Databricks example |
+| [`rjl-runs`](rjl-runs/) | A Python client and command line: start, wait, plan and check runs; helpers for AWS Step Functions and Databricks Workflows; a dbt build wrapper; a Databricks example; a Step Functions example that runs an AWS Glue job after the governed run |
 | [`airflow-provider-rjl`](airflow-provider-rjl/) | An Apache Airflow provider: a connection, operators, sensors and a deferrable trigger, with an example nightly job; built to work with Airflow 2.10 and 3.1 |
 
 Neither package contains engine code, business definitions or client data. They call the engine's run API and
