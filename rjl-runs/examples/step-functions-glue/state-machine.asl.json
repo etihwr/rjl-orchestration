@@ -1,0 +1,176 @@
+{
+  "Comment": "RJL governed run, then a Glue job. The first task asks the RJL Context Engine for a run of the approved design through the run API (the rjl-runs Step Functions handler in a Lambda function). The Glue job starts only after the engine reports the run succeeded; any refusal or failed data check ends the execution in a Fail state and the Glue job never starts. Replace the <placeholders> before use.",
+  "StartAt": "StartRjlRun",
+  "TimeoutSeconds": 21600,
+  "States": {
+    "StartRjlRun": {
+      "Type": "Task",
+      "Comment": "The engine checks the approved design, the run grant, the window and the switches, then starts the run. The idempotency key is the execution's own name, so a retried task gets the run the first attempt started.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "<rjl-runs function ARN>",
+        "Payload": {
+          "action": "start",
+          "engine_url": "<https://engine.example.com>",
+          "product": "<product>",
+          "environment": "<environment>",
+          "design_sha256": "<approved design sha256>",
+          "target": "<delivery target id, for example claims-iceberg>",
+          "run_type": "load",
+          "idempotency_key.$": "States.Format('{}:load', $$.Execution.Name)"
+        }
+      },
+      "ResultSelector": {
+        "run.$": "$.Payload"
+      },
+      "ResultPath": "$.rjl",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "RJL.Retryable"
+          ],
+          "IntervalSeconds": 30,
+          "MaxAttempts": 5,
+          "BackoffRate": 2.0
+        },
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "RjlRunRefused"
+        }
+      ],
+      "Next": "WaitForRjlRun"
+    },
+    "WaitForRjlRun": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "GetRjlRun"
+    },
+    "GetRjlRun": {
+      "Type": "Task",
+      "Comment": "Reads the run. A run that ended failed, held, cancelled or refused raises an error named from the problem catalog (RJL.DataCheckFailed and so on); one still running is returned.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "<rjl-runs function ARN>",
+        "Payload": {
+          "action": "get",
+          "engine_url": "<https://engine.example.com>",
+          "run_id.$": "$.rjl.run.run_id"
+        }
+      },
+      "ResultSelector": {
+        "run.$": "$.Payload"
+      },
+      "ResultPath": "$.rjl",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "RJL.Retryable"
+          ],
+          "IntervalSeconds": 30,
+          "MaxAttempts": 5,
+          "BackoffRate": 2.0
+        },
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "RjlRunFailed"
+        }
+      ],
+      "Next": "RjlRunDone"
+    },
+    "RjlRunDone": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.rjl.run.state",
+          "StringEquals": "succeeded",
+          "Next": "RunGlueJob"
+        }
+      ],
+      "Default": "WaitForRjlRun"
+    },
+    "RunGlueJob": {
+      "Type": "Task",
+      "Comment": "Your own Glue job (for example a Spark job that reads the product the engine just loaded and reconciled). It runs with your Glue job role; RJL does not decide or seal what it does. The RJL run ID is passed so the job can record it.",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "<Glue job name>",
+        "Arguments": {
+          "--rjl_run_id.$": "$.rjl.run.run_id",
+          "--rjl_product": "<product>"
+        }
+      },
+      "ResultSelector": {
+        "job_run_id.$": "$.Id",
+        "state.$": "$.JobRunState"
+      },
+      "ResultPath": "$.glue",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Glue.ConcurrentRunsExceededException",
+            "Glue.ThrottlingException"
+          ],
+          "IntervalSeconds": 60,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "GlueJobFailed"
+        }
+      ],
+      "Next": "Done"
+    },
+    "Done": {
+      "Type": "Succeed"
+    },
+    "RjlRunRefused": {
+      "Type": "Fail",
+      "Error": "RJL.RunNotStarted",
+      "Cause": "The RJL Context Engine refused to start the run (see the error in the execution history); the Glue job did not run."
+    },
+    "RjlRunFailed": {
+      "Type": "Fail",
+      "Error": "RJL.RunFailed",
+      "Cause": "The RJL run did not succeed (see the error in the execution history); the Glue job did not run."
+    },
+    "GlueJobFailed": {
+      "Type": "Fail",
+      "Error": "Glue.JobFailed",
+      "Cause": "The RJL run succeeded and the Glue job failed."
+    }
+  }
+}

@@ -58,6 +58,14 @@ Every refusal raises a typed exception with the catalog code (`problems.json`):
 | `Retryable` | try again later (the client already retried with backoff) | 30 |
 | `UsageError` | the request or the sign-in is wrong | 40 |
 
+## Examples
+
+- [`examples/databricks`](examples/databricks/): Databricks Workflows, the engine executes or the job runs the approved
+  programs.
+- [`examples/step-functions-glue`](examples/step-functions-glue/): AWS Step Functions starts a governed run through this
+  package's handler and, only when the engine reports it succeeded, starts your AWS Glue job. With the IAM policies for
+  the state machine and the function.
+
 ## Command line
 
     export RJL_ENGINE_URL=https://engine.example.com RJL_AUTH=oidc-file RJL_TOKEN_FILE=/var/run/secrets/rjl/token

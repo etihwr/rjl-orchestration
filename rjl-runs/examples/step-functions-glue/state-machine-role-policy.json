@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeTheRjlRunsFunction",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": [
+        "arn:aws:lambda:<region>:<account>:function:<rjl-runs function name>",
+        "arn:aws:lambda:<region>:<account>:function:<rjl-runs function name>:*"
+      ]
+    },
+    {
+      "Sid": "RunTheGlueJob",
+      "Effect": "Allow",
+      "Action": ["glue:StartJobRun", "glue:GetJobRun", "glue:GetJobRuns", "glue:BatchStopJobRun"],
+      "Resource": "arn:aws:glue:<region>:<account>:job/<Glue job name>"
+    }
+  ]
+}
