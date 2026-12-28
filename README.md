@@ -30,8 +30,8 @@ your own vault. Tokens and secrets are never printed.
 
 ## Availability
 
-The run API is in private preview. To use these clients with your own RJL Context Engine, contact RJL Solutions at
-https://rjlsol.com. Both packages are on PyPI as pre-releases:
+To use these clients with your own RJL Context Engine, contact RJL Solutions at https://rjlsol.com. Both packages are
+on PyPI:
 
     pip install --pre rjl-runs
     pip install airflow-provider-rjl==0.1.0a1

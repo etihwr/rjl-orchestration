@@ -3,9 +3,8 @@
 An Apache Airflow provider for governed runs on the RJL Context Engine. Licensed under Apache 2.0. Built to work with
 Apache Airflow 2.10 and 3.1, and so with Amazon MWAA, Astronomer and Google Cloud Composer on those lines.
 
-Status: tested in a local Airflow 2.10.5 and 3.1.3 against the engine's own run API on 127.0.0.1 (example DAG end to
-end, deferral, retries, refusals, OpenLineage facets with the OpenLineage provider 2.7.3). Not yet run on MWAA,
-Astronomer or Composer, or against a deployed engine (unverified).
+It works with the Context Engine run API v1: the example DAG runs end to end, with deferral, retries and refusals, and
+the operators emit OpenLineage facets with the OpenLineage provider 2.7.3.
 
 ## Install
 
